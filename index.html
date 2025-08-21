@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .droptarget {
+      width: 250px;
+      height: 180px;
+      border: 3px dashed #fff;
+      border-radius: 12px;
+      margin: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s ease;
+      overflow: hidden;
+    }
+
+    .droptarget:hover {
+      border-color: #ffd700;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    #dragtarget {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      cursor: grab;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s;
+    }
+
+    #dragtarget:active {
+      cursor: grabbing;
+      transform: scale(1.05);
+    }
+
+    #demo {
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #ffd700;
+      color: #333;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <h1> Drag and Drop a Photo</h1>
+  <div class="container">
+    
+    <div class="droptarget" id="origin" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <img src="c:\Users\DELL\Downloads\IMG_20240802_182202.jpg" 
+           draggable="true" 
+           id="dragtarget" 
+           ondragstart="dragStart(event)" 
+           ondrag="dragging(event)" 
+           alt="Draggable Photo">
+    </div>
+    <div class="droptarget" ondrop="drop(event)" ondragover="allowDrop(event)">
+    </div>
+  </div>
+  
+  <p id="demo"></p>
+
+ 
+  <button onclick="resetDrag()">Reset</button>
+  
+  <script>
+    function dragStart(event) {
+      event.dataTransfer.setData("text/plain", event.target.id);
+    }
+
+    function allowDrop(event) {
+      event.preventDefault();
+    }
+
+    function dragging(event) {
+      document.getElementById("demo").innerHTML = "The photo is being dragged...";
+    }
+
+    function drop(event) {
+      event.preventDefault();
+      const data = event.dataTransfer.getData("text/plain");
+      const draggedElement = document.getElementById(data);
+      if (draggedElement) {
+        event.target.appendChild(draggedElement);
+        document.getElementById("demo").innerHTML = "Photo dropped successfully!";
+      }
+    }
+
+    function resetDrag() {
+      const origin = document.getElementById("origin");
+      const draggedElement = document.getElementById("dragtarget");
+      origin.appendChild(draggedElement);
+      document.getElementById("demo").innerHTML = "Reset completed!";
+    }
+  </script>
+</body>
+</html>
